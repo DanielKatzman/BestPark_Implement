@@ -4,11 +4,13 @@
 class AdultRestriction : public RideRestriction
 {
 private:
-    float minHeightCm;
+    int minHeightCm;
 
 public:
-    AdultRestriction(float minHeightCm);
-    float getMinHeightCm() const;
+    AdultRestriction(int minHeightCm);
+
+    int getMinHeightCm() const;
+
     bool isSatisfiedBy(const Visitor& visitor) const override;
     Type getRestrictionType() const override;
 };
