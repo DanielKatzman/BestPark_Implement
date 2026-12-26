@@ -12,14 +12,21 @@ protected:
     bool purchaseFood(Visitor& visitor, int foodIndex);
 
 public:
-    Restaurant(const Park& park, const char* name,
-               const char* const* menuItems, const int* menuPrices, int menuSize);
+    Restaurant(const Park& park, const char* name);
     ~Restaurant() override;
+
+    // Copies the item name and validates the price.
+    void addMenuItem(const char* name, int price);
+
+    bool hasCompleteCatalog() const override;
 
     const char* getFacilityType() const override;
     int getItemCount() const override;
     const char* getItemName(int index) const override;
     int getItemPrice(int index) const override;
-    bool isAvailable(int index) const override; // All valid menu items are available.
+
+    // All valid food items are available.
+    bool isAvailable(int index) const override;
+
     bool purchase(Visitor& visitor, int index) override;
 };

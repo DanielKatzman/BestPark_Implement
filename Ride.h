@@ -1,4 +1,5 @@
 #pragma once
+#include <iosfwd>
 
 class Visitor;
 class RideRestriction;
@@ -10,31 +11,28 @@ class Ride
 private:
     char* name = nullptr;
     int capacity;
-    Visitor** waitingVisitors; // Own only the pointer array.
-    int waitingCount, queueCapacity;
-    RideRestriction** restrictions; // Own the transferred array and each rule.
+
+    Visitor** waitingVisitors;
+    int waitingCount;
+    int queueCapacity;
+
+    static const int MAX_RESTRICTIONS = 3;
+    RideRestriction* restrictions[MAX_RESTRICTIONS] = {};
     int restrictionCount;
 
     void setName(const char* name);
     void setCapacity(int capacity);
 
-    // No rules means (nullptr, 0). Reject null entries, duplicate types and Adult + Child.
-    static bool validateRestrictions(const RideRestriction* const* rules, int count);
-
-    Ride(const char* name, int capacity);
-    // Park checks validateRestrictions first. Adopt rules only after allocation succeeds.
-    // On construction failure the caller retains every rule.
-    Ride(const char* name, int capacity,
-         RideRestriction** restrictions, int restrictionCount);
-    ~Ride();
-
     void expandQueue();
     bool meetsRestrictions(const Visitor& visitor) const;
 
-    // Park::joinQueue has verified registration and eligibility.
+    // Only Park can add a visitor after checking eligibility.
     Ride& operator+=(Visitor& visitor);
 
 public:
+    Ride(const char* name, int capacity);
+    ~Ride();
+
     Ride(const Ride&) = delete;
     Ride& operator=(const Ride&) = delete;
 
@@ -42,12 +40,23 @@ public:
     int getCapacity() const;
     int getWaitingCount() const;
     int getRestrictionCount() const;
+
     const Visitor& getWaitingVisitor(int index) const;
     const RideRestriction& getRestriction(int index) const;
 
-    // Requires all rules to pass and the visitor to be outside every queue.
+    // All three restriction types may coexist.
+    // Duplicate types are rejected.
+    // The ride takes ownership only on success.
+    bool addRestriction(RideRestriction& restriction);
+
+    // Checks all restrictions and queue membership.
     bool canEnter(const Visitor& visitor) const;
 
-    int operateRide(); // Board in arrival order and clear each rider's queue flag.
-    bool operator<(const Ride& other) const; // Compare waiting counts.
+    // Boards visitors in arrival order.
+    int operateRide();
+
+    // Compare queue lengths.
+    bool operator<(const Ride& other) const;
 };
+
+std::ostream& operator<<(std::ostream& os, const Ride& ride);
