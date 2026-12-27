@@ -11,12 +11,12 @@ private:
     static int nextId;
     const int id;
 
-    char* name = nullptr;
+    char* name;
     int age;
     int heightCm;
     int balance;
     bool canSwim;
-    bool inQueue = false;
+    bool inQueue;
 
     // Registration sets these values. Only += and -= change the balance.
     // void setName(const char* name);

@@ -1,23 +1,33 @@
 #include "Visitor.h"
 
 #include <climits>
-#include <cstring>
 #include <ostream>
 #include <stdexcept>
+#include <string.h>
 
-int Visitor::nextId = 0;
+int Visitor::nextId = 1;
 
 Visitor::Visitor(const char* name, int age, int heightCm, bool canSwim, int balance)
-    : id(nextId == INT_MAX ? throw std::overflow_error("No visitor IDs remaining") : nextId + 1),
-      age(age), heightCm(heightCm), balance(balance), canSwim(canSwim) {
+    : id(nextId) {
+
     if (!name || name[0] == '\0' || age < 0 || heightCm <= 0 || balance < 0) {
         throw std::invalid_argument("Invalid visitor name, age, height, or balance");
     }
+    if (nextId == 0) {
+        throw std::overflow_error("No visitor IDs remaining");
+    }
 
-    const std::size_t length = std::strlen(name) + 1;
-    this->name = new char[length];
-    std::memcpy(this->name, name, length);
-    nextId = id;
+    this->name = new char[strlen(name) + 1];
+    strcpy(this->name, name);
+
+    this->age = age;
+    this->heightCm = heightCm;
+    this->balance = balance;
+    this->canSwim = canSwim;
+    inQueue = false;
+
+    // Zero marks that all positive IDs have been used.
+    nextId = (id == INT_MAX) ? 0 : id + 1;
 }
 
 Visitor::~Visitor() {

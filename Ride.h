@@ -19,7 +19,7 @@ private:
     int queueCapacity;
 
     static const int MAX_RESTRICTIONS = 3;
-    RideRestriction* restrictions[MAX_RESTRICTIONS] = {};
+    RideRestriction* restrictions[MAX_RESTRICTIONS];
     int restrictionCount;
 
     // The name is set at construction. The queue grows as visitors join.

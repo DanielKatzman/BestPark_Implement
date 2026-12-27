@@ -1,24 +1,32 @@
 #include "Park.h"
 
 #include <climits>
-#include <cstring>
 #include <stdexcept>
+#include <string.h>
 
 #include "CommercialFacility.h"
 #include "Ride.h"
 #include "Visitor.h"
 
-Park::Park(const char* name)
-    : parkName(nullptr), visitors(nullptr), visitorCount(0), visitorCapacity(0),
-      rides(nullptr), rideCount(0), rideCapacity(0), facilities(nullptr),
-      facilityCount(0), facilityCapacity(0) {
+Park::Park(const char* name) {
     if (!name || name[0] == '\0') {
         throw std::invalid_argument("Park name cannot be null or empty");
     }
 
-    const std::size_t length = std::strlen(name) + 1;
-    parkName = new char[length];
-    std::memcpy(parkName, name, length);
+    parkName = new char[strlen(name) + 1];
+    strcpy(parkName, name);
+
+    visitors = nullptr;
+    visitorCount = 0;
+    visitorCapacity = 0;
+
+    rides = nullptr;
+    rideCount = 0;
+    rideCapacity = 0;
+
+    facilities = nullptr;
+    facilityCount = 0;
+    facilityCapacity = 0;
 }
 
 Park::~Park() {
@@ -170,7 +178,7 @@ Ride* Park::findRideByName(const char* name) {
         return nullptr;
     }
     for (int i = 0; i < rideCount; ++i) {
-        if (std::strcmp(rides[i]->getName(), name) == 0) {
+        if (strcmp(rides[i]->getName(), name) == 0) {
             return rides[i];
         }
     }
@@ -182,7 +190,7 @@ const Ride* Park::findRideByName(const char* name) const {
         return nullptr;
     }
     for (int i = 0; i < rideCount; ++i) {
-        if (std::strcmp(rides[i]->getName(), name) == 0) {
+        if (strcmp(rides[i]->getName(), name) == 0) {
             return rides[i];
         }
     }
@@ -194,7 +202,7 @@ CommercialFacility* Park::findFacilityByName(const char* name) {
         return nullptr;
     }
     for (int i = 0; i < facilityCount; ++i) {
-        if (std::strcmp(facilities[i]->getName(), name) == 0) {
+        if (strcmp(facilities[i]->getName(), name) == 0) {
             return facilities[i];
         }
     }
@@ -206,7 +214,7 @@ const CommercialFacility* Park::findFacilityByName(const char* name) const {
         return nullptr;
     }
     for (int i = 0; i < facilityCount; ++i) {
-        if (std::strcmp(facilities[i]->getName(), name) == 0) {
+        if (strcmp(facilities[i]->getName(), name) == 0) {
             return facilities[i];
         }
     }

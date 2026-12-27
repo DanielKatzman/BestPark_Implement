@@ -1,24 +1,30 @@
 #include "Ride.h"
 
 #include <climits>
-#include <cstring>
 #include <ostream>
 #include <stdexcept>
+#include <string.h>
 
 #include "RideRestriction.h"
 #include "Visitor.h"
 
-Ride::Ride(const char* name, int capacity)
-    : name(nullptr), capacity(0), waitingVisitors(nullptr), waitingCount(0),
-      queueCapacity(0), restrictionCount(0) {
+Ride::Ride(const char* name, int capacity) {
+
     if (!name || name[0] == '\0') {
         throw std::invalid_argument("Ride name cannot be null or empty");
     }
     setCapacity(capacity);
 
-    const std::size_t length = std::strlen(name) + 1;
-    this->name = new char[length];
-    std::memcpy(this->name, name, length);
+    this->name = new char[strlen(name) + 1];
+    strcpy(this->name, name);
+
+    waitingVisitors = nullptr;
+    waitingCount = 0;
+    queueCapacity = 0;
+    restrictionCount = 0;
+    for (int i = 0; i < MAX_RESTRICTIONS; ++i) {
+        restrictions[i] = nullptr;
+    }
 }
 
 Ride::~Ride() {

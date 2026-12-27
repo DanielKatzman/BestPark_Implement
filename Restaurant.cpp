@@ -1,13 +1,16 @@
 #include "Restaurant.h"
 
 #include <climits>
-#include <cstring>
 #include <stdexcept>
+#include <string.h>
 
 #include "Visitor.h"
 
 Restaurant::Restaurant(const Park& park, const char* name)
-    : CommercialFacility(park, name), menuItems(nullptr), menuPrices(nullptr), menuSize(0) {
+    : CommercialFacility(park, name) {
+    menuItems = nullptr;
+    menuPrices = nullptr;
+    menuSize = 0;
 }
 
 Restaurant::~Restaurant() {
@@ -30,9 +33,8 @@ void Restaurant::addMenuItem(const char* name, int price) {
     int* newPrices = nullptr;
     try {
         newPrices = new int[menuSize + 1];
-        const std::size_t length = std::strlen(name) + 1;
-        newItems[menuSize] = new char[length];
-        std::memcpy(newItems[menuSize], name, length);
+        newItems[menuSize] = new char[strlen(name) + 1];
+        strcpy(newItems[menuSize], name);
     } catch (...) {
         delete[] newItems;
         delete[] newPrices;

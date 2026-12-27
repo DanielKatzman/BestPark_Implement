@@ -1,20 +1,19 @@
 #include "CommercialFacility.h"
 
-#include <cstring>
 #include <ostream>
 #include <stdexcept>
+#include <string.h>
 
 #include "Park.h"
 
 CommercialFacility::CommercialFacility(const Park& park, const char* name)
-    : name(nullptr), park(park) {
+    : park(park) {
     if (!name || name[0] == '\0') {
         throw std::invalid_argument("Facility name cannot be null or empty");
     }
 
-    const std::size_t length = std::strlen(name) + 1;
-    this->name = new char[length];
-    std::memcpy(this->name, name, length);
+    this->name = new char[strlen(name) + 1];
+    strcpy(this->name, name);
 }
 
 CommercialFacility::~CommercialFacility() {

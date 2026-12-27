@@ -1,14 +1,17 @@
 #include "GiftShop.h"
 
 #include <climits>
-#include <cstring>
 #include <stdexcept>
+#include <string.h>
 
 #include "Visitor.h"
 
 GiftShop::GiftShop(const Park& park, const char* name)
-    : CommercialFacility(park, name), products(nullptr), productPrices(nullptr),
-      stock(nullptr), productCount(0) {
+    : CommercialFacility(park, name) {
+    products = nullptr;
+    productPrices = nullptr;
+    stock = nullptr;
+    productCount = 0;
 }
 
 GiftShop::~GiftShop() {
@@ -34,9 +37,8 @@ void GiftShop::addProduct(const char* name, int price, int quantity) {
     try {
         newPrices = new int[productCount + 1];
         newStock = new int[productCount + 1];
-        const std::size_t length = std::strlen(name) + 1;
-        newProducts[productCount] = new char[length];
-        std::memcpy(newProducts[productCount], name, length);
+        newProducts[productCount] = new char[strlen(name) + 1];
+        strcpy(newProducts[productCount], name);
     } catch (...) {
         delete[] newProducts;
         delete[] newPrices;
