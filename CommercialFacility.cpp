@@ -1,31 +1,52 @@
-#include <ostream>
-
 #include "CommercialFacility.h"
 
-CommercialFacility::CommercialFacility(const Park& park, const char* name) : park(park){
-	this->name = new char[strlen(name) + 1];
-	strcpy(this->name, name);
+#include <cstring>
+#include <ostream>
+#include <stdexcept>
+
+#include "Park.h"
+
+CommercialFacility::CommercialFacility(const Park& park, const char* name)
+    : name(nullptr), park(park) {
+    if (!name || name[0] == '\0') {
+        throw std::invalid_argument("Facility name cannot be null or empty");
+    }
+
+    const std::size_t length = std::strlen(name) + 1;
+    this->name = new char[length];
+    std::memcpy(this->name, name, length);
 }
 
-const char* CommercialFacility::getName() const
-{
-	return name;
+CommercialFacility::~CommercialFacility() {
+    delete[] name;
 }
 
-const Park& CommercialFacility::getPark() const
-{
-	return park;
+const char* CommercialFacility::getName() const {
+    return name;
 }
 
-std::ostream& operator<<(std::ostream& os, const CommercialFacility& facility)
-{
-    const char* type = facility.getFacilityType();
-    const char* facilityName = facility.getName();
+const Park& CommercialFacility::getPark() const {
+    return park;
+}
 
-    os << (type ? type : "Facility")
-        << " \"" << (facilityName ? facilityName : "") << "\""
-        << " (items: " << facility.getItemCount()
-        << ", completeCatalog: " << (facility.hasCompleteCatalog() ? "yes" : "no") << ")";
+bool CommercialFacility::isRegisteredCustomer(const Visitor& visitor) const {
+    return park.isRegistered(visitor);
+}
+
+std::ostream& operator<<(std::ostream& os, const CommercialFacility& facility) {
+    const int itemCount = facility.getItemCount();
+    os << facility.getFacilityType() << " \"" << facility.getName() << "\""
+        << " (items: " << itemCount
+        << ", completeCatalog: " << (facility.hasCompleteCatalog() ? "yes" : "no") << ")\n";
+
+    for (int i = 0; i < itemCount; ++i) {
+        os << i + 1 << ". " << facility.getItemName(i)
+            << " - " << facility.getItemPrice(i) << " agorot";
+        if (!facility.isAvailable(i)) {
+            os << " (sold out)";
+        }
+        os << '\n';
+    }
 
     return os;
 }

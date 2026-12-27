@@ -1,15 +1,17 @@
-#pragma once
+#ifndef BESTPARK_RIDE_H
+#define BESTPARK_RIDE_H
+
 #include <iosfwd>
+#include <stdexcept>
 
 class Visitor;
 class RideRestriction;
 
-class Ride
-{
+class Ride {
     friend class Park;
 
 private:
-    char* name = nullptr;
+    char* name;
     int capacity;
 
     Visitor** waitingVisitors;
@@ -19,21 +21,19 @@ private:
     static const int MAX_RESTRICTIONS = 3;
     RideRestriction* restrictions[MAX_RESTRICTIONS] = {};
     int restrictionCount;
-    // ask whay we needed to change the name of a visitor in the ride
-   // void setName(const char* name); 
-   
-    void setCapacity(int capacity);
-    void queueSetCapacity(int cap); // added to queueCapacity
 
-    //void expandQueue(); the queue canot be infinity
+    // The name is set at construction. The queue grows as visitors join.
+    // void setName(const char* name);
+    // void queueSetCapacity(int cap);
+    void setCapacity(int capacity);
+    void expandQueue();
     bool meetsRestrictions(const Visitor& visitor) const;
 
     // Only Park can add a visitor after checking eligibility.
     Ride& operator+=(Visitor& visitor);
 
 public:
-    // added a queCap becouse there are not a init to a capacity of the queue
-    Ride(const char* name, int capacity , int queCap);
+    Ride(const char* name, int capacity);
     ~Ride();
 
     Ride(const Ride&) = delete;
@@ -47,33 +47,31 @@ public:
         return capacity;
     }
 
-    int getWaitingCount() const {
+    inline int getWaitingCount() const {
         return waitingCount;
     }
 
-    int getRestrictionCount() const {
+    // These accessors are available for displaying the selected restrictions.
+    inline int getRestrictionCount() const {
         return restrictionCount;
     }
 
-    inline const Visitor& getWaitingVisitor(int index) const {
-        if (index < 0 || index >= waitingCount)
-        {
-            throw std::out_of_range("Ride waiting queue index out of range");
-        }
-        return *waitingVisitors[index];
-    }
-
     inline const RideRestriction& getRestriction(int index) const {
-        if (index < 0 || index >= restrictionCount)
-        {
+        if (index < 0 || index >= restrictionCount) {
             throw std::out_of_range("Ride restriction index out of range");
         }
         return *restrictions[index];
     }
 
-    // All three restriction types may coexist.
-    // Duplicate types are rejected.
-    // The ride takes ownership only on success.
+    inline const Visitor& getWaitingVisitor(int index) const {
+        if (index < 0 || index >= waitingCount) {
+            throw std::out_of_range("Ride waiting queue index out of range");
+        }
+        return *waitingVisitors[index];
+    }
+
+    // All three restriction types may coexist. Duplicate types are rejected.
+    // Pass a dynamically allocated, unowned rule. The ride owns it on success.
     bool addRestriction(RideRestriction& restriction);
 
     // Checks all restrictions and queue membership.
@@ -87,3 +85,5 @@ public:
 };
 
 std::ostream& operator<<(std::ostream& os, const Ride& ride);
+
+#endif

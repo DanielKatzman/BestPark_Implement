@@ -1,27 +1,23 @@
-#ifndef __COMMERCIAL_FACILLITY_H
-#define __COMMERCIAL_FACILLITY_H
+#ifndef BESTPARK_COMMERCIAL_FACILITY_H
+#define BESTPARK_COMMERCIAL_FACILITY_H
 
 #include <iosfwd>
 
 class Park;
 class Visitor;
 
-class CommercialFacility
-{
+class CommercialFacility {
 private:
     char* name;
     const Park& park;
 
 protected:
     CommercialFacility(const Park& park, const char* name);
-
-    //Not part of the ERD
-    //bool isRegisteredCustomer(const Visitor& visitor) const;
+    bool isRegisteredCustomer(const Visitor& visitor) const;
 
 public:
     CommercialFacility(const CommercialFacility&) = delete;
-    CommercialFacility& operator=(
-        const CommercialFacility&) = delete;
+    CommercialFacility& operator=(const CommercialFacility&) = delete;
 
     virtual ~CommercialFacility();
 
@@ -42,7 +38,6 @@ public:
     virtual bool purchase(Visitor& visitor, int index) = 0;
 };
 
-std::ostream& operator<<(std::ostream& os,
-    const CommercialFacility& facility);
+std::ostream& operator<<(std::ostream& os, const CommercialFacility& facility);
 
-#endif // !__COMMERCIALFACILLITY_H
+#endif

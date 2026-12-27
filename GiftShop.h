@@ -1,11 +1,11 @@
-#ifndef __GIFT_SHOP_H
-#define __GIFT_SHOP_H
+#ifndef BESTPARK_GIFT_SHOP_H
+#define BESTPARK_GIFT_SHOP_H
 
+#include <stdexcept>
 
 #include "CommercialFacility.h"
 
-class GiftShop : public virtual CommercialFacility
-{
+class GiftShop : public virtual CommercialFacility {
 private:
     char** products;
     int* productPrices;
@@ -27,20 +27,20 @@ public:
     inline const char* getFacilityType() const override {
         return "GiftShop";
     }
-        
+
     inline int getItemCount() const override {
         return productCount;
     }
+
     inline const char* getItemName(int index) const override {
-        if (index < 0 || index >= productCount)
-        {
+        if (index < 0 || index >= productCount) {
             throw std::out_of_range("GiftShop product index out of range");
         }
         return products[index];
     }
+
     inline int getItemPrice(int index) const override {
-        if (index < 0 || index >= productCount)
-        {
+        if (index < 0 || index >= productCount) {
             throw std::out_of_range("GiftShop product index out of range");
         }
         return productPrices[index];
@@ -49,7 +49,7 @@ public:
     // Requires positive stock.
     bool isAvailable(int index) const override;
 
-    bool purchase(Visitor& visitor, int index) override; // need to go over it and check!
+    bool purchase(Visitor& visitor, int index) override;
 };
 
-#endif // !__GIFT_SHOP_H
+#endif

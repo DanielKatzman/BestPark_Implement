@@ -1,30 +1,30 @@
-#ifndef __PARK_H
-#define __PARK_H
+#ifndef BESTPARK_PARK_H
+#define BESTPARK_PARK_H
 
-#include "Visitor.h"
-#include "Ride.h"
-#include "CommercialFacility.h"
+class Visitor;
+class Ride;
+class CommercialFacility;
 
-class Park
-{
+class Park {
 private:
     char* parkName;
 
-    Visitor** visitors; // array of park visitors
-    int visitorCount; // how many visitors are in the park at the momment
-    int visitorCapacity; // Maximum visitors at the park
+    Visitor** visitors;
+    int visitorCount;
+    int visitorCapacity;
 
-    Ride** rides; 
+    Ride** rides;
     int rideCount;
     int rideCapacity;
 
-    CommercialFacility** facilities; // Restoraurant / GiftShop / CafeShop
-    int facilityCount; // how many curently in the park
-    int facilityCapacity; // Max facilities in the park
+    CommercialFacility** facilities;
+    int facilityCount;
+    int facilityCapacity;
 
-    //void expandVisitors(); // Not in ERD need to ASK!
-    //void expandRides(); // Not in ERD need to ASK!
-    //void expandFacilities(); // Not in ERD need to ASK!
+    // Each registration function expands only its own array.
+    void expandVisitors();
+    void expandRides();
+    void expandFacilities();
 
 public:
     explicit Park(const char* name);
@@ -41,31 +41,41 @@ public:
 
     // Return nullptr if the requested object is not found.
     Visitor* findVisitorById(int id);
-    //Why do we have both??? need to ask! meanning one is const and one is not const
+    // Read-only callers can search without getting a mutable visitor.
     const Visitor* findVisitorById(int id) const;
 
     Ride* findRideByName(const char* name);
-    //Why do we have both??? need to ask! meanning one is const and one is not const
     const Ride* findRideByName(const char* name) const;
 
     CommercialFacility* findFacilityByName(const char* name);
-    const CommercialFacility* findFacilityByName(
-        const char* name) const;
+    // Read-only callers can search without getting a mutable facility.
+    const CommercialFacility* findFacilityByName(const char* name) const;
 
     bool joinQueue(int visitorId, const char* rideName);
 
     // Verify that this exact visitor belongs to the park.
     bool isRegistered(const Visitor& visitor) const;
 
-    //const char* getName() const; // Not in ERD need to ASK!
+    // The display menu uses the park name and counts.
+    inline const char* getName() const {
+        return parkName;
+    }
 
-    //int getVisitorCount() const; // Not in ERD need to ASK!
-    //int getRideCount() const; // Not in ERD need to ASK!
-    //int getFacilityCount() const; // Not in ERD need to ASK!
+    inline int getVisitorCount() const {
+        return visitorCount;
+    }
+
+    inline int getRideCount() const {
+        return rideCount;
+    }
+
+    inline int getFacilityCount() const {
+        return facilityCount;
+    }
 
     const Visitor& getVisitor(int index) const;
     const Ride& getRide(int index) const;
     const CommercialFacility& getFacility(int index) const;
 };
 
-#endif // !__PARK_H
+#endif

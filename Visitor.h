@@ -1,10 +1,9 @@
-#ifndef __VISITOR_H
-#define __VISITOR_H
+#ifndef BESTPARK_VISITOR_H
+#define BESTPARK_VISITOR_H
 
-#include <iosfwd> //Check if relevant!
+#include <iosfwd>
 
-class Visitor
-{
+class Visitor {
     friend class Park;
     friend class Ride;
 
@@ -19,13 +18,11 @@ private:
     bool canSwim;
     bool inQueue = false;
 
-    //If we create the person in the constructor why change it?
-
-    /*void setName(const char* name);
-    void setAge(int age);
-    void setHeight(int heightCm);
-    void setBalance(int balance);
-    */
+    // Registration sets these values. Only += and -= change the balance.
+    // void setName(const char* name);
+    // void setAge(int age);
+    // void setHeight(int heightCm);
+    // void setBalance(int balance);
 
 public:
     Visitor(const char* name, int age, int heightCm,
@@ -37,7 +34,7 @@ public:
 
     inline int getId() const {
         return id;
-    } //Returns by value!
+    }
 
     inline const char* getName() const {
         return name;
@@ -67,11 +64,10 @@ public:
     Visitor& operator-=(int amount);
     bool operator>=(int amount) const;
 
-    // Compare visitors by their unique IDs.
-    //bool operator==(const Visitor& other) const; -> there is no way that a visitor will be same as another if we compare by ids.
-    //We have an id generator!
+    // Park uses this to reject duplicate visitor registrations.
+    bool operator==(const Visitor& other) const;
 };
 
 std::ostream& operator<<(std::ostream& os, const Visitor& visitor);
 
-#endif // !__VISITOR_H
+#endif

@@ -1,12 +1,10 @@
-#ifndef __CAFE_SHOP_H
-#define __CAFE_SHOP_H
+#ifndef BESTPARK_CAFE_SHOP_H
+#define BESTPARK_CAFE_SHOP_H
 
-
-#include "Restaurant.h"
 #include "GiftShop.h"
+#include "Restaurant.h"
 
-class CafeShop : public Restaurant, public GiftShop
-{
+class CafeShop : public Restaurant, public GiftShop {
 private:
     // Converts a combined catalog index to a parent-local index.
     // Returns true for food and false for merchandise.
@@ -22,10 +20,7 @@ public:
         return "CafeShop";
     }
 
-
-    inline int getItemCount() const override {
-        return Restaurant::getItemCount() + GiftShop::getItemCount();
-    }
+    int getItemCount() const override;
 
     inline const char* getItemName(int index) const override {
         int localIndex = 0;
@@ -46,4 +41,4 @@ public:
     bool purchase(Visitor& visitor, int index) override;
 };
 
-#endif // !__CAFE_SHOP_H
+#endif

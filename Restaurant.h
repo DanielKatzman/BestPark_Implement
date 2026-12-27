@@ -1,10 +1,9 @@
-#ifndef __RESAURANT_H
-#define __RESAURANT_H
+#ifndef BESTPARK_RESTAURANT_H
+#define BESTPARK_RESTAURANT_H
 
 #include "CommercialFacility.h"
 
-class Restaurant : public virtual CommercialFacility
-{
+class Restaurant : public virtual CommercialFacility {
 private:
     char** menuItems;
     int* menuPrices;
@@ -33,4 +32,4 @@ public:
     bool purchase(Visitor& visitor, int index) override;
 };
 
-#endif // !__RESAURANT_H
+#endif

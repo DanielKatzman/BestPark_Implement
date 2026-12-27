@@ -1,6 +1,7 @@
 #include "WaterRestriction.h"
 
-bool WaterRestriction::isSatisfiedBy(const Visitor& visitor) const
-{
-	return true;
+#include "Visitor.h"
+
+bool WaterRestriction::isSatisfiedBy(const Visitor& visitor) const {
+    return visitor.getCanSwim();
 }

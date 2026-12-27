@@ -1,39 +1,48 @@
 #include "Restaurant.h"
-#include "Visitor.h"
+
+#include <climits>
+#include <cstring>
 #include <stdexcept>
 
-Restaurant::Restaurant(const Park& park, const char* name) : CommercialFacility(park,name){
-	menuItems = nullptr;
-	menuPrices = nullptr;
-	menuSize = 0;
+#include "Visitor.h"
+
+Restaurant::Restaurant(const Park& park, const char* name)
+    : CommercialFacility(park, name), menuItems(nullptr), menuPrices(nullptr), menuSize(0) {
 }
 
-Restaurant::~Restaurant(){
-	for (int i = 0; i < menuSize; i++)
-	{
-		delete menuItems[i];
-	}
-
-	delete[] menuItems;
-	delete[] menuPrices;
+Restaurant::~Restaurant() {
+    for (int i = 0; i < menuSize; ++i) {
+        delete[] menuItems[i];
+    }
+    delete[] menuItems;
+    delete[] menuPrices;
 }
 
-void Restaurant::addMenuItem(const char* name, int price){
-    if (!name || price < 0) {
+void Restaurant::addMenuItem(const char* name, int price) {
+    if (!name || name[0] == '\0' || price < 0) {
         throw std::invalid_argument("Invalid menu item name or price");
     }
-    
-    char** newItems = new char* [menuSize + 1];
-    int* newPrices = new int[menuSize + 1];
+    if (menuSize == INT_MAX) {
+        throw std::overflow_error("Too many menu items");
+    }
 
-    for (int i = 0; i < menuSize; ++i)
-    {
+    char** newItems = new char*[menuSize + 1];
+    int* newPrices = nullptr;
+    try {
+        newPrices = new int[menuSize + 1];
+        const std::size_t length = std::strlen(name) + 1;
+        newItems[menuSize] = new char[length];
+        std::memcpy(newItems[menuSize], name, length);
+    } catch (...) {
+        delete[] newItems;
+        delete[] newPrices;
+        throw;
+    }
+
+    for (int i = 0; i < menuSize; ++i) {
         newItems[i] = menuItems[i];
         newPrices[i] = menuPrices[i];
     }
-
-    newItems[menuSize] = new char[std::strlen(name) + 1];
-    std::strcpy(newItems[menuSize], name);
     newPrices[menuSize] = price;
 
     delete[] menuItems;
@@ -44,72 +53,55 @@ void Restaurant::addMenuItem(const char* name, int price){
     ++menuSize;
 }
 
-bool Restaurant::hasCompleteCatalog() const
-{
-    if (menuSize <= 0 || !menuItems || !menuPrices)
-    {
+bool Restaurant::hasCompleteCatalog() const {
+    if (menuSize <= 0 || !menuItems || !menuPrices) {
         return false;
     }
 
-    for (int i = 0; i < menuSize; ++i)
-    {
-        if (!menuItems[i] || menuItems[i][0] == '\0' || menuPrices[i] < 0)
-        {
+    for (int i = 0; i < menuSize; ++i) {
+        if (!menuItems[i] || menuItems[i][0] == '\0' || menuPrices[i] < 0) {
             return false;
         }
     }
     return true;
 }
 
-// ------------------------ getters ------------------------
-const char* Restaurant::getFacilityType() const
-{
+const char* Restaurant::getFacilityType() const {
     return "Restaurant";
 }
 
-int Restaurant::getItemCount() const
-{
+int Restaurant::getItemCount() const {
     return menuSize;
 }
 
-const char* Restaurant::getItemName(int index) const
-{
-    if (index < 0 || index >= menuSize)
-    {
+const char* Restaurant::getItemName(int index) const {
+    if (index < 0 || index >= menuSize) {
         throw std::out_of_range("Restaurant menu index out of range");
     }
     return menuItems[index];
 }
 
-int Restaurant::getItemPrice(int index) const
-{
-    if (index < 0 || index >= menuSize)
-    {
+int Restaurant::getItemPrice(int index) const {
+    if (index < 0 || index >= menuSize) {
         throw std::out_of_range("Restaurant menu index out of range");
     }
     return menuPrices[index];
 }
 
-// ------------------------ public functions ------------------------
-bool Restaurant::isAvailable(int index) const
-{
-    if (index < 0 || index >= menuSize)
-    {
+bool Restaurant::isAvailable(int index) const {
+    if (index < 0 || index >= menuSize) {
         throw std::out_of_range("Restaurant menu index out of range");
     }
     return menuItems[index] != nullptr;
 }
 
-bool Restaurant::purchaseFood(Visitor& visitor, int foodIndex)
-{
-    if (!isAvailable(foodIndex))
-    {
+bool Restaurant::purchaseFood(Visitor& visitor, int foodIndex) {
+    if (!Restaurant::isAvailable(foodIndex) || !isRegisteredCustomer(visitor)) {
         return false;
     }
 
-    int price = menuPrices[foodIndex];
-    if (visitor.getBalance() < price)
-    {
+    const int price = menuPrices[foodIndex];
+    if (!(visitor >= price)) {
         return false;
     }
 
@@ -117,7 +109,6 @@ bool Restaurant::purchaseFood(Visitor& visitor, int foodIndex)
     return true;
 }
 
-bool Restaurant::purchase(Visitor& visitor, int index)
-{
+bool Restaurant::purchase(Visitor& visitor, int index) {
     return purchaseFood(visitor, index);
 }
