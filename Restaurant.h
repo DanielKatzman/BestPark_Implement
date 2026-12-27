@@ -1,4 +1,6 @@
-#pragma once
+#ifndef __RESAURANT_H
+#define __RESAURANT_H
+
 #include "CommercialFacility.h"
 
 class Restaurant : public virtual CommercialFacility
@@ -30,3 +32,5 @@ public:
 
     bool purchase(Visitor& visitor, int index) override;
 };
+
+#endif // !__RESAURANT_H

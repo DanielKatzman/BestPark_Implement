@@ -1,4 +1,7 @@
-#pragma once
+#ifndef __CAFE_SHOP_H
+#define __CAFE_SHOP_H
+
+
 #include "Restaurant.h"
 #include "GiftShop.h"
 
@@ -42,3 +45,5 @@ public:
 
     bool purchase(Visitor& visitor, int index) override;
 };
+
+#endif // !__CAFE_SHOP_H

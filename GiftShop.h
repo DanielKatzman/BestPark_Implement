@@ -1,4 +1,7 @@
-#pragma once
+#ifndef __GIFT_SHOP_H
+#define __GIFT_SHOP_H
+
+
 #include "CommercialFacility.h"
 
 class GiftShop : public virtual CommercialFacility
@@ -48,3 +51,5 @@ public:
 
     bool purchase(Visitor& visitor, int index) override; // need to go over it and check!
 };
+
+#endif // !__GIFT_SHOP_H

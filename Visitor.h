@@ -1,4 +1,6 @@
-#pragma once
+#ifndef __VISITOR_H
+#define __VISITOR_H
+
 #include <iosfwd> //Check if relevant!
 
 class Visitor
@@ -71,3 +73,5 @@ public:
 };
 
 std::ostream& operator<<(std::ostream& os, const Visitor& visitor);
+
+#endif // !__VISITOR_H

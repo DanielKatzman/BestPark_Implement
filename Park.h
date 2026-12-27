@@ -1,8 +1,9 @@
-#pragma once
+#ifndef __PARK_H
+#define __PARK_H
 
-class Visitor;
-class Ride;
-class CommercialFacility;
+#include "Visitor.h"
+#include "Ride.h"
+#include "CommercialFacility.h"
 
 class Park
 {
@@ -66,3 +67,5 @@ public:
     const Ride& getRide(int index) const;
     const CommercialFacility& getFacility(int index) const;
 };
+
+#endif // !__PARK_H

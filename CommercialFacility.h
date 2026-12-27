@@ -1,4 +1,6 @@
-#pragma once
+#ifndef __COMMERCIAL_FACILLITY_H
+#define __COMMERCIAL_FACILLITY_H
+
 #include <iosfwd>
 
 class Park;
@@ -42,3 +44,5 @@ public:
 
 std::ostream& operator<<(std::ostream& os,
     const CommercialFacility& facility);
+
+#endif // !__COMMERCIALFACILLITY_H
