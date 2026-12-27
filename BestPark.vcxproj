@@ -16,6 +16,8 @@
     <ProjectGuid>{C39CD54E-0DBF-4D06-A043-4804F04E2E32}</ProjectGuid>
     <RootNamespace>BestPark</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <!-- Keep Visual Studio from replacing the file globs with an explicit list. -->
+    <ReadOnlyProject>true</ReadOnlyProject>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
@@ -50,26 +52,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CafeShop.cpp" />
-    <ClCompile Include="CommercialFacility.cpp" />
-    <ClCompile Include="GiftShop.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="Park.cpp" />
-    <ClCompile Include="Restaurant.cpp" />
-    <ClCompile Include="Visitor.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="AdultRestriction.h" />
-    <ClInclude Include="CafeShop.h" />
-    <ClInclude Include="ChildRestriction.h" />
-    <ClInclude Include="CommercialFacility.h" />
-    <ClInclude Include="GiftShop.h" />
-    <ClInclude Include="Park.h" />
-    <ClInclude Include="Restaurant.h" />
-    <ClInclude Include="Ride.h" />
-    <ClInclude Include="RideRestriction.h" />
-    <ClInclude Include="Visitor.h" />
-    <ClInclude Include="WaterRestriction.h" />
+    <ClCompile Include="*.cpp" />
+    <ClInclude Include="*.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
