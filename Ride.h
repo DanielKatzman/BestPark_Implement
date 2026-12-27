@@ -19,18 +19,21 @@ private:
     static const int MAX_RESTRICTIONS = 3;
     RideRestriction* restrictions[MAX_RESTRICTIONS] = {};
     int restrictionCount;
-
-    void setName(const char* name);
+    // ask whay we needed to change the name of a visitor in the ride
+   // void setName(const char* name); 
+   
     void setCapacity(int capacity);
+    void queueSetCapacity(int cap); // added to queueCapacity
 
-    void expandQueue();
+    //void expandQueue(); the queue canot be infinity
     bool meetsRestrictions(const Visitor& visitor) const;
 
     // Only Park can add a visitor after checking eligibility.
     Ride& operator+=(Visitor& visitor);
 
 public:
-    Ride(const char* name, int capacity);
+    // added a queCap becouse there are not a init to a capacity of the queue
+    Ride(const char* name, int capacity , int queCap);
     ~Ride();
 
     Ride(const Ride&) = delete;
