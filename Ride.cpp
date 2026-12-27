@@ -7,8 +7,43 @@ using namespace std;
 
 Ride::Ride(const char * name , int capacity , int queCap) : capacity(capacity ), waitingVisitors(nullptr),
 waitingCount(0) , queueCapacity(queCap){
+
+    this->name = new char[strlen(name) + 1];
     strcpy(this->name , name);
+
+    waitingVisitors = new Visitor*[queueCapacity];
+    for (int i = 0; i < queueCapacity; ++i) {
+        waitingVisitors[i] = nullptr;
+    }
+
+    if (inputCount > 0 && inputRestrictions != nullptr) {
+        restrictionCount = inputCount;
+        for (int i = 0; i < restrictionCount; ++i) {
+            restrictions[i] = inputRestrictions[i];
+        }
+    }
 }
+
+
+Ride :: ~Ride(){
+    for (int i = 0; i < waitingCount; ++i) {
+        if (waitingVisitors[i] != nullptr) {
+            waitingVisitors[i]->setWaiting(false);
+            waitingVisitors[i] = nullptr;
+        }
+    }
+    delete[] waitingVisitors;
+    waitingVisitors = nullptr;
+
+    for (int i = 0; i < restrictionCount; ++i) {
+        delete restrictions[i];
+        restrictions[i] = nullptr;
+    }
+
+    delete[] name;
+    name = nullptr;
+}
+
 
 void Ride :: setCapacity(int capacity){
     if (capacity >= 0)
@@ -65,6 +100,24 @@ int Ride::operateRide() {
     return boarded;
 }
 
+Ride& Ride::operator+=(Visitor& visitor) {
+    if (waitingCount == queueCapacity) {
+        expandQueue();
+    }
+    waitingVisitors[waitingCount++] = &visitor;
+    visitor.setWaiting(true);
+    return *this;
+}
+
+bool Ride::meetsRestrictions(const Visitor& visitor) const {
+    for (int i = 0; i < restrictionCount; ++i) {
+        if (restrictions[i] != nullptr && !restrictions[i]->isEligible(visitor)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool Ride::operator<(const Ride& other) const {
     return waitingCount < other.waitingCount;
 }
@@ -86,4 +139,6 @@ int Ride::getCapacity() const {
 int Ride::getWaitingCount() const {
     return waitingCount;
 }
+
+
 }
