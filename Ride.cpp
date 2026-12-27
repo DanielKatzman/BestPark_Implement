@@ -31,6 +31,50 @@ Ride& Ride :: operator+=(Visitor& visitor){
         
 }
 
+bool Ride::meetsRestrictions(const Visitor& visitor) const {
+    for (int i = 0; i < restrictionCount; ++i) {
+        if (restrictions[i] != nullptr && !restrictions[i]->isEligible(visitor)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int Ride::operateRide() {
+    if (waitingCount == 0 || capacity <= 0) {
+        return 0;
+    }
+
+    int boarded = (waitingCount < capacity) ? waitingCount : capacity;
+
+    for (int i = 0; i < boarded; ++i) {
+        if (waitingVisitors[i] != nullptr) {
+            waitingVisitors[i]->setWaiting(false);
+        }
+    }
+
+    int remaining = waitingCount - boarded;
+    for (int i = 0; i < remaining; ++i) {
+        waitingVisitors[i] = waitingVisitors[i + boarded];
+    }
+    for (int i = remaining; i < waitingCount; ++i) {
+        waitingVisitors[i] = nullptr;
+    }
+
+    waitingCount = remaining;
+    return boarded;
+}
+
+bool Ride::operator<(const Ride& other) const {
+    return waitingCount < other.waitingCount;
+}
+
+bool Ride::canEnter(const Visitor& visitor) const {
+    if (visitor.isWaiting()) {
+        return false;
+    }
+    return
+
 const char* Ride::getName() const {
     return name;
 }
@@ -41,4 +85,5 @@ int Ride::getCapacity() const {
 
 int Ride::getWaitingCount() const {
     return waitingCount;
+}
 }
