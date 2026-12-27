@@ -20,42 +20,6 @@ Visitor::~Visitor(){
 	inQueue = false;
 }
 
-// ------------------------ Getters ------------------------
-int Visitor::getId() const
-{
-	return id;
-}
-
-const char* Visitor::getName() const
-{
-	return name;
-}
-
-int Visitor::getAge() const
-{
-	return age;
-}
-
-int Visitor::getHeightCm() const
-{
-	return heightCm;
-}
-
-int Visitor::getBalance() const
-{
-	return balance;
-}
-
-bool Visitor::getCanSwim() const
-{
-	return canSwim;
-}
-
-bool Visitor::isInQueue() const
-{
-	return inQueue;
-}
-
 Visitor& Visitor::operator+=(int amount)
 {
 	this->balance += amount;

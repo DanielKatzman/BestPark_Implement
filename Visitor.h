@@ -33,13 +33,32 @@ public:
     Visitor(const Visitor&) = delete;
     Visitor& operator=(const Visitor&) = delete;
 
-    int getId() const; //Returns by value!
-    const char* getName() const;
-    int getAge() const;
-    int getHeightCm() const;
-    int getBalance() const;
-    bool getCanSwim() const;
-    bool isInQueue() const;
+    inline int getId() const {
+        return id;
+    } //Returns by value!
+
+    inline const char* getName() const {
+        return name;
+    }
+    inline int getAge() const {
+        return age;
+    }
+
+    inline int getHeightCm() const {
+        return heightCm;
+    }
+
+    inline int getBalance() const {
+        return balance;
+    }
+
+    inline bool getCanSwim() const {
+        return canSwim;
+    }
+
+    inline bool isInQueue() const {
+        return inQueue;
+    }
 
     // Negative amounts, overdrafts and overflow throw exceptions.
     Visitor& operator+=(int amount);
