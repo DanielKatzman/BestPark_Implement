@@ -9,21 +9,21 @@ class Park
 private:
     char* parkName;
 
-    Visitor** visitors;
-    int visitorCount;
-    int visitorCapacity;
+    Visitor** visitors; // array of park visitors
+    int visitorCount; // how many visitors are in the park at the momment
+    int visitorCapacity; // Maximum visitors at the park
 
-    Ride** rides;
+    Ride** rides; 
     int rideCount;
     int rideCapacity;
 
-    CommercialFacility** facilities;
-    int facilityCount;
-    int facilityCapacity;
+    CommercialFacility** facilities; // Restoraurant / GiftShop / CafeShop
+    int facilityCount; // how many curently in the park
+    int facilityCapacity; // Max facilities in the park
 
-    void expandVisitors();
-    void expandRides();
-    void expandFacilities();
+    //void expandVisitors(); // Not in ERD need to ASK!
+    //void expandRides(); // Not in ERD need to ASK!
+    //void expandFacilities(); // Not in ERD need to ASK!
 
 public:
     explicit Park(const char* name);
@@ -40,9 +40,11 @@ public:
 
     // Return nullptr if the requested object is not found.
     Visitor* findVisitorById(int id);
+    //Why do we have both??? need to ask! meanning one is const and one is not const
     const Visitor* findVisitorById(int id) const;
 
     Ride* findRideByName(const char* name);
+    //Why do we have both??? need to ask! meanning one is const and one is not const
     const Ride* findRideByName(const char* name) const;
 
     CommercialFacility* findFacilityByName(const char* name);
@@ -54,11 +56,11 @@ public:
     // Verify that this exact visitor belongs to the park.
     bool isRegistered(const Visitor& visitor) const;
 
-    const char* getName() const;
+    //const char* getName() const; // Not in ERD need to ASK!
 
-    int getVisitorCount() const;
-    int getRideCount() const;
-    int getFacilityCount() const;
+    //int getVisitorCount() const; // Not in ERD need to ASK!
+    //int getRideCount() const; // Not in ERD need to ASK!
+    //int getFacilityCount() const; // Not in ERD need to ASK!
 
     const Visitor& getVisitor(int index) const;
     const Ride& getRide(int index) const;

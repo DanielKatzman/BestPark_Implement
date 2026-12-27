@@ -43,6 +43,10 @@
 [Bb]uild-*/
 cmake-build-*/
 
+# Visual Studio user files
+.vs/
+*.vcxproj.user
+
 # CMake generated files
 CMakeFiles/
 CMakeCache.txt
