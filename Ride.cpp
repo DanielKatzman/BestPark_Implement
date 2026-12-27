@@ -1,198 +1,141 @@
-#include <iostream>
-using namespace std;
-
+#include <stdexcept>
 #include <string.h>
+#include <ostream>
 
 #include "Ride.h"
+#include "RideRestriction.h"
 #include "Visitor.h"
 
-Ride::Ride(const char * name , int capacity , int queCap) : capacity(capacity ), waitingVisitors(nullptr),
-waitingCount(0) , queueCapacity(queCap){
+Ride::Ride(const char* name, int capacity, int queCap) {
+    if (name == nullptr || name[0] == '\0')
+    {
+        throw std::invalid_argument("Ride name cannot be null or empty");
+    }
+    capacity = 0;
+    waitingVisitors = nullptr;
+    waitingCount = 0;
+    queueCapacity = 0;
+    restrictionCount = 0;
 
     this->name = new char[strlen(name) + 1];
-    strcpy(this->name , name);
+    strcpy(this->name, name);
 
-    waitingVisitors = new Visitor*[queueCapacity];
-    for (int i = 0; i < queueCapacity; ++i) {
-        waitingVisitors[i] = nullptr;
-    }
-
-    if (inputCount > 0 && inputRestrictions != nullptr) {
-        restrictionCount = inputCount;
-        for (int i = 0; i < restrictionCount; ++i) {
-            restrictions[i] = inputRestrictions[i];
-        }
-    }
+    setCapacity(capacity);
+    queueSetCapacity(queCap);
 }
 
-Ride :: ~Ride(){
-    for (int i = 0; i < waitingCount; ++i) {
-        if (waitingVisitors[i] != nullptr) {
-            waitingVisitors[i]->setWaiting(false);
-            waitingVisitors[i] = nullptr;
-        }
-    }
-    delete[] waitingVisitors;
-    waitingVisitors = nullptr;
-
-    for (int i = 0; i < restrictionCount; ++i) {
-        delete restrictions[i];
-        restrictions[i] = nullptr;
-    }
-
+Ride::~Ride()
+{
     delete[] name;
-    name = nullptr;
-}
+    delete[] waitingVisitors;
 
-void Ride :: setCapacity(int capacity){
-    if (capacity >= 0)
-        this->capacity = capacity;
-
-}
-
-void Ride :: queueSetCapacity(int cap){
-    if (cap >= 0)
-        this -> queueCapacity = cap;
-}
-
-Ride& Ride :: operator+=(Visitor& visitor){
-    if(waitingCount == queueCapacity){}
-    else{
-    waitingVisitors[waitingCount++] = &visitor;
-    visitor.setWaiting(true);
-    return *this;
+    for (int i = 0; i < restrictionCount; ++i)
+    {
+        delete restrictions[i];
     }
-        
 }
 
-bool Ride::meetsRestrictions(const Visitor& visitor) const {
-    for (int i = 0; i < restrictionCount; ++i) {
-        if (restrictions[i] != nullptr && !restrictions[i]->isEligible(visitor)) {
+void Ride::setCapacity(int cap)
+{
+    if (cap <= 0)
+    {
+        throw std::invalid_argument("Ride capacity must be positive");
+    }
+    capacity = cap;
+}
+
+void Ride::queueSetCapacity(int cap)
+{
+    if (cap <= 0)
+    {
+        throw std::invalid_argument("Queue capacity must be positive");
+    }
+
+    Visitor** newQueue = new Visitor * [cap];
+    int copyCount = (waitingCount < cap) ? waitingCount : cap;
+    for (int i = 0; i < copyCount; ++i)
+    {
+        newQueue[i] = waitingVisitors[i];
+    }
+
+    delete[] waitingVisitors;
+    waitingVisitors = newQueue;
+    queueCapacity = cap;
+    waitingCount = copyCount;
+}
+
+bool Ride::meetsRestrictions(const Visitor& visitor) const{
+    for (int i = 0; i < restrictionCount; ++i)
+    {
+        if (restrictions[i] != nullptr && !restrictions[i]->isSatisfiedBy(visitor))
+        {
             return false;
         }
     }
     return true;
 }
 
-int Ride::operateRide() {
-    if (waitingCount == 0 || capacity <= 0) {
-        return 0;
-    }
-
-    int boarded = (waitingCount < capacity) ? waitingCount : capacity;
-
-    for (int i = 0; i < boarded; ++i) {
-        if (waitingVisitors[i] != nullptr) {
-            waitingVisitors[i]->setWaiting(false);
-        }
-    }
-
-    int remaining = waitingCount - boarded;
-    for (int i = 0; i < remaining; ++i) {
-        waitingVisitors[i] = waitingVisitors[i + boarded];
-    }
-    for (int i = remaining; i < waitingCount; ++i) {
-        waitingVisitors[i] = nullptr;
-    }
-
-    waitingCount = remaining;
-    return boarded;
-}
-
-
-bool Ride::operator<(const Ride& other) const {
-    return waitingCount < other.waitingCount;
-}
-
-bool Ride::canEnter(const Visitor& visitor) const {
-    if (visitor.isWaiting()) {
-        return false;
-    }
-    return
-
-const char* Ride::getName() const {
-    return name;
-}
-
-int Ride::getCapacity() const {
-    return capacity;
-}
-
-int Ride::getWaitingCount() const {
-    return waitingCount;
-}
-
-bool Ride::addRestriction(RideRestriction& restriction) {
-    if (restrictionCount >= MAX_RESTRICTIONS) {
+bool Ride::addRestriction(RideRestriction& restriction){
+    if (restrictionCount >= MAX_RESTRICTIONS)
+    {
         return false;
     }
 
-    bool hasAdult = false;
-    bool hasChild = false;
-
-    for (int i = 0; i < restrictionCount; ++i) {
-        if (restrictions[i] == nullptr) {
-            continue;
-        }
-        if (restrictions[i] == &restriction || typeid(*restrictions[i]) == typeid(restriction)) {
+    for (int i = 0; i < restrictionCount; ++i)
+    {
+        if (restrictions[i] != nullptr &&
+            restrictions[i]->getRestrictionType() == restriction.getRestrictionType())
+        {
             return false;
         }
-        if (dynamic_cast<const AdultRestriction*>(restrictions[i]) != nullptr) {
-            hasAdult = true;
-        } else if (dynamic_cast<const ChildRestriction*>(restrictions[i]) != nullptr) {
-            hasChild = true;
-        }
-    }
-
-    if (hasAdult && dynamic_cast<const ChildRestriction*>(&restriction) != nullptr) {
-        return false;
-    }
-    if (hasChild && dynamic_cast<const AdultRestriction*>(&restriction) != nullptr) {
-        return false;
     }
 
     restrictions[restrictionCount++] = &restriction;
     return true;
 }
 
-const Visitor* Ride::getWaitingVisitor(int index) const {
-    if (index < 0 || index >= waitingCount || waitingVisitors == nullptr) {
-        return nullptr;
+bool Ride::canEnter(const Visitor& visitor) const
+{
+    if (!meetsRestrictions(visitor))
+    {
+        return false;
     }
-    return waitingVisitors[index];
-}
 
-Visitor* Ride::getWaitingVisitor(int index) {
-    if (index < 0 || index >= waitingCount || waitingVisitors == nullptr) {
-        return nullptr;
-    }
-    return waitingVisitors[index];
-}
-
-const RideRestriction* Ride::getRestriction(int index) const {
-    if (index < 0 || index >= restrictionCount || index >= MAX_RESTRICTIONS) {
-        return nullptr;
-    }
-    return restrictions[index];
-}
-
-#include <ostream>
-
-std::ostream& operator<<(std::ostream& os, const Ride& ride) {
-    const char* rideName = ride.getName();
-    os << "Ride: " << (rideName != nullptr ? rideName : "(unnamed)")
-       << " | Capacity: " << ride.getCapacity()
-       << " | Waiting: " << ride.getWaitingCount();
-
-    int count = ride.getRestrictionCount();
-    os << " | Restrictions: " << count;
-    for (int i = 0; i < count; ++i) {
-        const RideRestriction* r = ride.getRestriction(i);
-        if (r != nullptr) {
-            os << " [" << i << ": " << *r << "]";
+    for (int i = 0; i < waitingCount; ++i)
+    {
+        if (waitingVisitors[i] == &visitor)
+        {
+            return true;
         }
     }
-
-    return os;
+    return false;
 }
+
+int Ride::operateRide()
+{
+    int boarded = (waitingCount < capacity) ? waitingCount : capacity;
+    if (boarded <= 0)
+    {
+        return 0;
+    }
+
+    int remaining = waitingCount - boarded;
+    for (int i = 0; i < remaining; ++i)
+    {
+        waitingVisitors[i] = waitingVisitors[i + boarded];
+    }
+    waitingCount = remaining;
+    return boarded;
+}
+
+bool Ride::operator<(const Ride& other) const
+{
+    return waitingCount < other.waitingCount;
+}
+
+std::ostream& operator<<(std::ostream& os, const Ride& ride)
+{
+    os << "Ride: " << (ride.getName() ? ride.getName() : "")
+        << " | Queue: " << ride.getWaitingCount() << "/" << ride.getCapacity();
+    return os;
 }

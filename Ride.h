@@ -39,13 +39,37 @@ public:
     Ride(const Ride&) = delete;
     Ride& operator=(const Ride&) = delete;
 
-    const char* getName() const;
-    int getCapacity() const;
-    int getWaitingCount() const;
-    int getRestrictionCount() const;
+    inline const char* getName() const {
+        return name;
+    }
 
-    const Visitor& getWaitingVisitor(int index) const;
-    const RideRestriction& getRestriction(int index) const;
+    inline int getCapacity() const {
+        return capacity;
+    }
+
+    int getWaitingCount() const {
+        return waitingCount;
+    }
+
+    int getRestrictionCount() const {
+        return restrictionCount;
+    }
+
+    inline const Visitor& getWaitingVisitor(int index) const {
+        if (index < 0 || index >= waitingCount)
+        {
+            throw std::out_of_range("Ride waiting queue index out of range");
+        }
+        return *waitingVisitors[index];
+    }
+
+    inline const RideRestriction& getRestriction(int index) const {
+        if (index < 0 || index >= restrictionCount)
+        {
+            throw std::out_of_range("Ride restriction index out of range");
+        }
+        return *restrictions[index];
+    }
 
     // All three restriction types may coexist.
     // Duplicate types are rejected.

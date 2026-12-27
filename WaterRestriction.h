@@ -5,5 +5,8 @@ class WaterRestriction : public RideRestriction
 {
 public:
     bool isSatisfiedBy(const Visitor& visitor) const override;
-    Type getRestrictionType() const override;
+
+    inline Type getRestrictionType() const override {
+        return Type::Water;
+    }
 };

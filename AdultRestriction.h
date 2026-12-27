@@ -9,8 +9,15 @@ private:
 public:
     AdultRestriction(int minHeightCm);
 
-    int getMinHeightCm() const;
+    inline int getMinHeightCm() const {
+        return minHeightCm;
+    }
 
-    bool isSatisfiedBy(const Visitor& visitor) const override;
-    Type getRestrictionType() const override;
+    bool isSatisfiedBy(const Visitor& visitor) const override {
+        return visitor.getHeightCm() >= minHeightCm;
+    }
+
+    Type getRestrictionType() const override {
+        return Type::Adult;
+    }
 };
