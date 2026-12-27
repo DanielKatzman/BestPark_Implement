@@ -2,7 +2,9 @@
 using namespace std;
 
 #include <string.h>
-
+#include "Visitor.h"
+#include "CommercialFacility.h"
+#include "Ride.h"
 #include "Park.h"
 
 Park::Park(const char* name){
@@ -57,10 +59,25 @@ Park::~Park(){
 	delete[] facilities;
 }
 
-//ToDo
 bool Park::addVisitor(Visitor& visitor)
 {
-	return false;
+	if (visitorCount == visitorCapacity)
+	{
+		int newCapacity = (visitorCapacity == 0) ? 4 : visitorCapacity * 2;
+		Visitor** newVisitors = new Visitor * [newCapacity];
+
+		for (int i = 0; i < visitorCount; ++i)
+		{
+			newVisitors[i] = visitors[i];
+		}
+
+		delete[] visitors;
+		visitors = newVisitors;
+		visitorCapacity = newCapacity;
+	}
+
+	visitors[visitorCount++] = &visitor;
+	return true;
 }
 
 //ToDo
@@ -75,65 +92,120 @@ bool Park::joinQueue(int visitorId, const char* rideName)
 	return false;
 }
 
-//ToDo
 bool Park::addFacility(CommercialFacility& facility)
 {
-	return false;
+	if (facilityCount == facilityCapacity)
+	{
+		int newCapacity = (facilityCapacity == 0) ? 4 : facilityCapacity * 2;
+		CommercialFacility** newFacilities = new CommercialFacility * [newCapacity];
+
+		for (int i = 0; i < facilityCount; ++i)
+		{
+			newFacilities[i] = facilities[i];
+		}
+
+		delete[] facilities;
+		facilities = newFacilities;
+		facilityCapacity = newCapacity;
+	}
+
+	facilities[facilityCount++] = &facility;
+	return true;
 }
 
-//ToDo
 bool Park::isRegistered(const Visitor& visitor) const
 {
+	for (int i = 0; i < visitorCount; ++i)
+	{
+		if (visitors[i] == &visitor)
+		{
+			return true;
+		}
+	}
 	return false;
 }
 
-//ToDo
 Visitor* Park::findVisitorById(int id)
 {
+	for (int i = 0; i < visitorCount; ++i)
+	{
+		if (visitors[i] != nullptr && visitors[i]->getId() == id)
+		{
+			return visitors[i];
+		}
+	}
 	return nullptr;
 }
 
-//ToDo
 const Visitor* Park::findVisitorById(int id) const
 {
+	for (int i = 0; i < visitorCount; ++i)
+	{
+		if (visitors[i] != nullptr && visitors[i]->getId() == id)
+		{
+			return visitors[i];
+		}
+	}
 	return nullptr;
 }
 
-//ToDo
 Ride* Park::findRideByName(const char* name)
 {
 	return nullptr;
 }
 
-//ToDo
 const Ride* Park::findRideByName(const char* name) const
 {
 	return nullptr;
 }
 
-//ToDo
 CommercialFacility* Park::findFacilityByName(const char* name)
 {
+	if (name == nullptr)
+	{
+		return nullptr;
+	}
+
+	for (int i = 0; i < facilityCount; ++i)
+	{
+		if (facilities[i] != nullptr && facilities[i]->getName() != nullptr &&
+			std::strcmp(facilities[i]->getName(), name) == 0)
+		{
+			return facilities[i];
+		}
+	}
 	return nullptr;
 }
 
-//ToDo
 const CommercialFacility* Park::findFacilityByName(const char* name) const
 {
+	if (name == nullptr)
+	{
+		return nullptr;
+	}
+
+	for (int i = 0; i < facilityCount; ++i)
+	{
+		if (facilities[i] != nullptr && facilities[i]->getName() != nullptr &&
+			std::strcmp(facilities[i]->getName(), name) == 0)
+		{
+			return facilities[i];
+		}
+	}
 	return nullptr;
 }
 
 const Visitor& Park::getVisitor(int index) const
 {
-	// TODO: insert return statement here
+	return *visitors[index];
 }
 
 const Ride& Park::getRide(int index) const
 {
-	// TODO: insert return statement here
+	return *rides[index];
 }
 
 const CommercialFacility& Park::getFacility(int index) const
 {
-	// TODO: insert return statement here
+	return *facilities[index];
 }
