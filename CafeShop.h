@@ -15,10 +15,29 @@ public:
     // Requires both food and merchandise.
     bool hasCompleteCatalog() const override;
 
-    const char* getFacilityType() const override;
-    int getItemCount() const override;
-    const char* getItemName(int index) const override;
-    int getItemPrice(int index) const override;
+    inline const char* getFacilityType() const override {
+        return "CafeShop";
+    }
+
+
+    inline int getItemCount() const override {
+        return Restaurant::getItemCount() + GiftShop::getItemCount();
+    }
+
+    inline const char* getItemName(int index) const override {
+        int localIndex = 0;
+        return resolveItem(index, localIndex)
+            ? Restaurant::getItemName(localIndex)
+            : GiftShop::getItemName(localIndex);
+    }
+
+    inline int getItemPrice(int index) const override {
+        int localIndex = 0;
+        return resolveItem(index, localIndex)
+            ? Restaurant::getItemPrice(localIndex)
+            : GiftShop::getItemPrice(localIndex);
+    }
+
     bool isAvailable(int index) const override;
 
     bool purchase(Visitor& visitor, int index) override;

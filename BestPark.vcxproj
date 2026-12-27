@@ -50,6 +50,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="CafeShop.cpp" />
     <ClCompile Include="CommercialFacility.cpp" />
     <ClCompile Include="GiftShop.cpp" />
     <ClCompile Include="main.cpp" />

@@ -29,6 +29,9 @@
     <ClCompile Include="GiftShop.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CafeShop.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AdultRestriction.h">
