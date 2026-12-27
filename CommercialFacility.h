@@ -13,7 +13,8 @@ private:
 protected:
     CommercialFacility(const Park& park, const char* name);
 
-    bool isRegisteredCustomer(const Visitor& visitor) const;
+    //Not part of the ERD
+    //bool isRegisteredCustomer(const Visitor& visitor) const;
 
 public:
     CommercialFacility(const CommercialFacility&) = delete;
