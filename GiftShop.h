@@ -21,13 +21,30 @@ public:
 
     bool hasCompleteCatalog() const override;
 
-    const char* getFacilityType() const override;
-    int getItemCount() const override;
-    const char* getItemName(int index) const override;
-    int getItemPrice(int index) const override;
+    inline const char* getFacilityType() const override {
+        return "GiftShop";
+    }
+        
+    inline int getItemCount() const override {
+        return productCount;
+    }
+    inline const char* getItemName(int index) const override {
+        if (index < 0 || index >= productCount)
+        {
+            throw std::out_of_range("GiftShop product index out of range");
+        }
+        return products[index];
+    }
+    inline int getItemPrice(int index) const override {
+        if (index < 0 || index >= productCount)
+        {
+            throw std::out_of_range("GiftShop product index out of range");
+        }
+        return productPrices[index];
+    }
 
     // Requires positive stock.
     bool isAvailable(int index) const override;
 
-    bool purchase(Visitor& visitor, int index) override;
+    bool purchase(Visitor& visitor, int index) override; // need to go over it and check!
 };

@@ -51,6 +51,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CommercialFacility.cpp" />
+    <ClCompile Include="GiftShop.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Park.cpp" />
     <ClCompile Include="Restaurant.cpp" />
