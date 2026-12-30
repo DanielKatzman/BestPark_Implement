@@ -46,14 +46,9 @@ Park::~Park() {
 
 bool Park::addVisitor(Visitor& visitor) {
     if (visitorCount == MAX_CAPACITOR) {
-        return false;
+        throw std::length_error("we got max visitors");
     }
 
-    for (int i = 0; i < visitorCount; ++i) {
-        if (*visitors[i] == visitor) {
-            return false;
-        }
-    }
     visitors[visitorCount++] = &visitor;
     return true;
 }
