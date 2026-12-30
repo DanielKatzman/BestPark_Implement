@@ -5,7 +5,7 @@
 
 #include "Visitor.h"
 
-const int MAX_INT_VALUE = 2147483647;
+const int MAX_INT_VALUE = 10000;
 
 GiftShop::GiftShop(const Park& park, const char* name)
     : CommercialFacility(park, name) {
