@@ -20,7 +20,16 @@ public:
         return "CafeShop";
     }
 
-    int getItemCount() const override;
+    int getItemCount() const override {
+        const int foodCount = Restaurant::getItemCount();
+        const int productCount = GiftShop::getItemCount();
+
+        if (foodCount > MAX_INT_VALUE - productCount) {
+            throw std::overflow_error("Too many cafe items");
+        }
+
+        return foodCount + productCount;
+    }
 
     inline const char* getItemName(int index) const override {
         int localIndex = 0;

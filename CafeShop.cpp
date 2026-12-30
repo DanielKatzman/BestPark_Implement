@@ -12,17 +12,6 @@ bool CafeShop::hasCompleteCatalog() const {
     return Restaurant::hasCompleteCatalog() && GiftShop::hasCompleteCatalog();
 }
 
-int CafeShop::getItemCount() const {
-    const int foodCount = Restaurant::getItemCount();
-    const int productCount = GiftShop::getItemCount();
-
-    if (foodCount > MAX_INT_VALUE - productCount) {
-        throw std::overflow_error("Too many cafe items");
-    }
-
-    return foodCount + productCount;
-}
-
 bool CafeShop::isAvailable(int index) const {
     int localIndex = 0;
     return resolveItem(index, localIndex)

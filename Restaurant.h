@@ -21,10 +21,27 @@ public:
 
     bool hasCompleteCatalog() const override;
 
-    const char* getFacilityType() const override;
-    int getItemCount() const override;
-    const char* getItemName(int index) const override;
-    int getItemPrice(int index) const override;
+    inline const char* getFacilityType() const override {
+        return "Restaurant";
+    }
+
+    int getItemCount() const override {
+        return menuSize;
+    }
+
+    const char* getItemName(int index) const override {
+        if (index < 0 || index >= menuSize) {
+            throw std::out_of_range("Restaurant menu index out of range");
+        }
+        return menuItems[index];
+    }
+
+    int getItemPrice(int index) const override {
+        if (index < 0 || index >= menuSize) {
+            throw std::out_of_range("Restaurant menu index out of range");
+        }
+        return menuPrices[index];
+    }
 
     // All valid food items are available.
     bool isAvailable(int index) const override;

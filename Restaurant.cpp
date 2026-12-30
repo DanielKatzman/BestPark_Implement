@@ -69,28 +69,6 @@ bool Restaurant::hasCompleteCatalog() const {
     return true;
 }
 
-const char* Restaurant::getFacilityType() const {
-    return "Restaurant";
-}
-
-int Restaurant::getItemCount() const {
-    return menuSize;
-}
-
-const char* Restaurant::getItemName(int index) const {
-    if (index < 0 || index >= menuSize) {
-        throw std::out_of_range("Restaurant menu index out of range");
-    }
-    return menuItems[index];
-}
-
-int Restaurant::getItemPrice(int index) const {
-    if (index < 0 || index >= menuSize) {
-        throw std::out_of_range("Restaurant menu index out of range");
-    }
-    return menuPrices[index];
-}
-
 bool Restaurant::isAvailable(int index) const {
     if (index < 0 || index >= menuSize) {
         throw std::out_of_range("Restaurant menu index out of range");
