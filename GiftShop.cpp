@@ -1,10 +1,11 @@
 #include "GiftShop.h"
 
-#include <climits>
 #include <stdexcept>
 #include <string.h>
 
 #include "Visitor.h"
+
+const int MAX_INT_VALUE = 2147483647;
 
 GiftShop::GiftShop(const Park& park, const char* name)
     : CommercialFacility(park, name) {
@@ -27,7 +28,7 @@ void GiftShop::addProduct(const char* name, int price, int quantity) {
     if (!name || name[0] == '\0' || price < 0 || quantity < 0) {
         throw std::invalid_argument("Invalid product name, price, or quantity");
     }
-    if (productCount == INT_MAX) {
+    if (productCount == MAX_INT_VALUE) {
         throw std::overflow_error("Too many products");
     }
 

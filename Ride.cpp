@@ -1,12 +1,13 @@
 #include "Ride.h"
 
-#include <climits>
 #include <ostream>
 #include <stdexcept>
 #include <string.h>
 
 #include "RideRestriction.h"
 #include "Visitor.h"
+
+const int MAX_INT_VALUE = 2147483647;
 
 Ride::Ride(const char* name, int capacity) {
 
@@ -47,7 +48,7 @@ void Ride::setCapacity(int cap) {
 }
 
 void Ride::expandQueue() {
-    if (queueCapacity > INT_MAX / 2) {
+    if (queueCapacity > MAX_INT_VALUE / 2) {
         throw std::overflow_error("Ride queue is too large");
     }
 

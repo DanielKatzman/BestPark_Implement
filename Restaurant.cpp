@@ -1,10 +1,11 @@
 #include "Restaurant.h"
 
-#include <climits>
 #include <stdexcept>
 #include <string.h>
 
 #include "Visitor.h"
+
+const int MAX_INT_VALUE = 2147483647;
 
 Restaurant::Restaurant(const Park& park, const char* name)
     : CommercialFacility(park, name) {
@@ -25,7 +26,7 @@ void Restaurant::addMenuItem(const char* name, int price) {
     if (!name || name[0] == '\0' || price < 0) {
         throw std::invalid_argument("Invalid menu item name or price");
     }
-    if (menuSize == INT_MAX) {
+    if (menuSize == MAX_INT_VALUE) {
         throw std::overflow_error("Too many menu items");
     }
 

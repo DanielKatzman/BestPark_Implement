@@ -1,9 +1,10 @@
 #include "Visitor.h"
 
-#include <climits>
 #include <ostream>
 #include <stdexcept>
 #include <string.h>
+
+const int MAX_INT_VALUE = 2147483647;
 
 int Visitor::nextId = 1;
 
@@ -27,7 +28,7 @@ Visitor::Visitor(const char* name, int age, int heightCm, bool canSwim, int bala
     inQueue = false;
 
     // Zero marks that all positive IDs have been used.
-    nextId = (id == INT_MAX) ? 0 : id + 1;
+    nextId = (id == MAX_INT_VALUE) ? 0 : id + 1;
 }
 
 Visitor::~Visitor() {
@@ -38,7 +39,7 @@ Visitor& Visitor::operator+=(int amount) {
     if (amount < 0) {
         throw std::invalid_argument("Deposit must be nonnegative");
     }
-    if (amount > INT_MAX - balance) {
+    if (amount > MAX_INT_VALUE - balance) {
         throw std::overflow_error("Visitor balance would overflow");
     }
     balance += amount;

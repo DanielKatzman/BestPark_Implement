@@ -1,7 +1,8 @@
 #include "CafeShop.h"
 
-#include <climits>
 #include <stdexcept>
+
+const int MAX_INT_VALUE = 2147483647;
 
 CafeShop::CafeShop(const Park& park, const char* name)
     : CommercialFacility(park, name), Restaurant(park, name), GiftShop(park, name) {
@@ -14,7 +15,7 @@ bool CafeShop::hasCompleteCatalog() const {
 int CafeShop::getItemCount() const {
     const int foodCount = Restaurant::getItemCount();
     const int productCount = GiftShop::getItemCount();
-    if (foodCount > INT_MAX - productCount) {
+    if (foodCount > MAX_INT_VALUE - productCount) {
         throw std::overflow_error("Too many cafe items");
     }
     return foodCount + productCount;

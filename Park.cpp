@@ -1,6 +1,5 @@
 #include "Park.h"
 
-#include <climits>
 #include <stdexcept>
 #include <string.h>
 
@@ -16,106 +15,52 @@ Park::Park(const char* name) {
     parkName = new char[strlen(name) + 1];
     strcpy(parkName, name);
 
-    visitors = nullptr;
+    for (int i = 0; i < MAX_CAPACITOR; ++i) {
+        visitors[i] = nullptr;
+        rides[i] = nullptr;
+        facilities[i] = nullptr;
+    }
+
     visitorCount = 0;
-    visitorCapacity = 0;
-
-    rides = nullptr;
     rideCount = 0;
-    rideCapacity = 0;
-
-    facilities = nullptr;
     facilityCount = 0;
-    facilityCapacity = 0;
 }
 
 Park::~Park() {
+    // Park releases the array storage automatically when it is destroyed.
     for (int i = 0; i < facilityCount; ++i) {
         delete facilities[i];
     }
-    delete[] facilities;
 
     // Rides clear queue flags while visitors are still alive.
     for (int i = 0; i < rideCount; ++i) {
         delete rides[i];
     }
-    delete[] rides;
 
     for (int i = 0; i < visitorCount; ++i) {
         delete visitors[i];
     }
-    delete[] visitors;
+
     delete[] parkName;
 }
 
-void Park::expandVisitors() {
-    if (visitorCapacity > INT_MAX / 2) {
-        throw std::overflow_error("Too many visitors");
-    }
-
-    const int newCapacity = (visitorCapacity == 0) ? 4 : visitorCapacity * 2;
-    Visitor** newVisitors = new Visitor*[newCapacity];
-    for (int i = 0; i < visitorCount; ++i) {
-        newVisitors[i] = visitors[i];
-    }
-
-    delete[] visitors;
-    visitors = newVisitors;
-    visitorCapacity = newCapacity;
-}
-
-void Park::expandRides() {
-    if (rideCapacity > INT_MAX / 2) {
-        throw std::overflow_error("Too many rides");
-    }
-
-    const int newCapacity = (rideCapacity == 0) ? 4 : rideCapacity * 2;
-    Ride** newRides = new Ride*[newCapacity];
-    for (int i = 0; i < rideCount; ++i) {
-        newRides[i] = rides[i];
-    }
-
-    delete[] rides;
-    rides = newRides;
-    rideCapacity = newCapacity;
-}
-
-void Park::expandFacilities() {
-    if (facilityCapacity > INT_MAX / 2) {
-        throw std::overflow_error("Too many facilities");
-    }
-
-    const int newCapacity = (facilityCapacity == 0) ? 4 : facilityCapacity * 2;
-    CommercialFacility** newFacilities = new CommercialFacility*[newCapacity];
-    for (int i = 0; i < facilityCount; ++i) {
-        newFacilities[i] = facilities[i];
-    }
-
-    delete[] facilities;
-    facilities = newFacilities;
-    facilityCapacity = newCapacity;
-}
-
 bool Park::addVisitor(Visitor& visitor) {
+    if (visitorCount == MAX_CAPACITOR) {
+        return false;
+    }
+
     for (int i = 0; i < visitorCount; ++i) {
         if (*visitors[i] == visitor) {
             return false;
         }
     }
-    if (visitorCount == visitorCapacity) {
-        expandVisitors();
-    }
-
     visitors[visitorCount++] = &visitor;
     return true;
 }
 
 bool Park::addRide(Ride& ride) {
-    if (findRideByName(ride.getName())) {
+    if (rideCount == MAX_CAPACITOR || findRideByName(ride.getName())) {
         return false;
-    }
-    if (rideCount == rideCapacity) {
-        expandRides();
     }
 
     rides[rideCount++] = &ride;
@@ -123,12 +68,9 @@ bool Park::addRide(Ride& ride) {
 }
 
 bool Park::addFacility(CommercialFacility& facility) {
-    if (&facility.getPark() != this || findFacilityByName(facility.getName()) ||
-        !facility.hasCompleteCatalog()) {
+    if (facilityCount == MAX_CAPACITOR || &facility.getPark() != this ||
+        findFacilityByName(facility.getName()) || !facility.hasCompleteCatalog()) {
         return false;
-    }
-    if (facilityCount == facilityCapacity) {
-        expandFacilities();
     }
 
     facilities[facilityCount++] = &facility;

@@ -7,24 +7,19 @@ class CommercialFacility;
 
 class Park {
 private:
+    static const int MAX_CAPACITOR = 10000;
+
     char* parkName;
 
-    Visitor** visitors;
+    // Each count tracks the occupied entries in its array.
+    Visitor* visitors[MAX_CAPACITOR];
     int visitorCount;
-    int visitorCapacity;
 
-    Ride** rides;
+    Ride* rides[MAX_CAPACITOR];
     int rideCount;
-    int rideCapacity;
 
-    CommercialFacility** facilities;
+    CommercialFacility* facilities[MAX_CAPACITOR];
     int facilityCount;
-    int facilityCapacity;
-
-    // Each registration function expands only its own array.
-    void expandVisitors();
-    void expandRides();
-    void expandFacilities();
 
 public:
     explicit Park(const char* name);
